@@ -21,8 +21,6 @@ base64.workspace = true
 
 reqwest = { workspace = true, features = ["blocking", "json"] }
 futures.workspace = true
-# Ad-hoc fix for compilation errors (rustls is used instead of openssl to ease the deployment avoiding the system dependency on openssl)
-openssl = { workspace = true, features = ["vendored"] }
 
 bip39 = { workspace = true, features = ["rand"] }
 serde = { workspace = true, features = ["derive"] }
@@ -56,4 +54,5 @@ keystore = ["dep:keyring"]
 [dev-dependencies]
 tokio = { workspace = true, default-features = false, features = ["full"] }
 near-sandbox = { workspace = true, features = ["generate"] }
+rand.workspace = true
 testresult.workspace = true
