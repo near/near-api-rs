@@ -16,6 +16,7 @@ bs58.workspace = true
 thiserror.workspace = true
 base64.workspace = true
 sha2.workspace = true
+zeroize.workspace = true
 serde_with.workspace = true
 
 near-openapi-types.workspace = true
@@ -27,6 +28,7 @@ primitive-types.workspace = true
 
 ed25519-dalek.workspace = true
 secp256k1.workspace = true
+ml-dsa.workspace = true
 
 near-ledger = { workspace = true, optional = true }
 

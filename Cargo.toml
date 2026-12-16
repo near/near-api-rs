@@ -40,6 +40,7 @@ zstd = "0.14.3"
 keyring = { version = "3.2", default-features = false }
 bs58 = "0.5"
 sha2 = "0.10"
+zeroize = "1.8"
 bolero = "0.13"
 serde_with = { version = "3.16.1", features = ["base64", "macros"] }
 
@@ -49,6 +50,11 @@ secp256k1 = { version = "0.27.0", default-features = false, features = [
     "recovery",
     "alloc",
 ] }
+# Pure-Rust FIPS 204 ML-DSA. `alloc` keeps the large ML-DSA intermediate values on the heap
+# instead of the stack; `zeroize` wipes temporary signing keys on drop. The default random number
+# generator and PKCS#8 features are not needed (we only use deterministic signing and our own key
+# encoding).
+ml-dsa = { version = "0.1.1", default-features = false, features = ["alloc", "zeroize"] }
 
 near-account-id = { version = "2.0.0", features = ["serde", "borsh"] }
 near-gas = { version = "0.3", features = ["serde", "borsh"] }
