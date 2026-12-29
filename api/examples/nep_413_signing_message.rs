@@ -1,7 +1,6 @@
 use near_api::{NetworkConfig, Signer};
 
 use near_sandbox::config::{DEFAULT_GENESIS_ACCOUNT, DEFAULT_GENESIS_ACCOUNT_PRIVATE_KEY};
-use openssl::rand::rand_bytes;
 
 #[tokio::main]
 async fn main() -> testresult::TestResult {
@@ -11,8 +10,7 @@ async fn main() -> testresult::TestResult {
     let signer = Signer::from_secret_key(DEFAULT_GENESIS_ACCOUNT_PRIVATE_KEY.parse()?)?;
     let public_key = signer.get_public_key().await?;
 
-    let mut nonce = [0u8; 32];
-    rand_bytes(&mut nonce)?;
+    let nonce: [u8; 32] = rand::random();
 
     let payload = near_api::signer::NEP413Payload {
         message: "Hello NEAR!".to_string(),
